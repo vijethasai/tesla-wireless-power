@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikola Tesla and the Dream of Wireless Power</title>
+<meta name="claude:search" content="An educational student project page about Nikola Tesla's high-frequency experiments and wireless power. Visitors drag sliders for coil turns, input voltage and lamp distance to watch a simulated Tesla coil throw glowing arcs and light a nearby bulb. It includes a labeled exploded diagram of the coil, a short biography, a plain-language explanation, and a section on what the conceptual model simplifies. Similar to a science-fair explainer or interactive physics demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Night laboratory: graphite ground, electric violet-blue arcs, copper windings. One palette in both themes. */
+:root{color-scheme:dark;--bg:#0e1116;--band:#151a22;--panel:#1b2230;--line:#2c3546;--ink:#eef1f7;--dim:#a9b3c6;--arc:#b8c6ff;--arc2:#6f86ff;--cu:#e08a4f;--lamp:#ffe9a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em;color:var(--ink)}
+h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:24px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--arc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;height:56px;white-space:nowrap}
+nav b{font-family:"Big Shoulders Display",sans-serif;font-size:20px;margin-right:auto;letter-spacing:.02em}
+nav a{color:var(--dim);text-decoration:none;font-size:14.5px;padding:8px 10px;border-radius:8px;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel)}
+@media(max-width:700px){nav b{display:none}}
+</style>
+<nav><div class="wrap scroll">
+  <b>Tesla &amp; wireless power</b>
+  <a href="#sim">Simulation</a><a href="#how">How it works</a><a href="#model">Visual model</a><a href="#tesla">Who was Tesla</a><a href="#simplifies">What this simplifies</a>
+</div></nav>
+
+<style>
+#sim{padding:36px 0 44px;background:radial-gradient(1200px 500px at 25% 0%,#1d2540 0%,transparent 70%)}
+.hero-t{font-size:clamp(36px,6vw,64px);margin-bottom:.15em}
+.lede{color:var(--dim);font-size:18px;max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:22px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:#07090d;border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:16/10;min-height:300px}
+#cv{display:block;width:100%;height:100%}
+.tag{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--dim);background:rgba(7,9,13,.75);padding:3px 9px;border-radius:6px}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.row label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.row output{font-variant-numeric:tabular-nums;color:var(--arc)}
+.row small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--arc2);margin:0;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--arc);outline-offset:2px;border-radius:6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 14.5px "Instrument Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#232c3d;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--arc2)}button:focus-visible{outline:2px solid var(--arc);outline-offset:2px}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rd{background:#121722;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rd span{display:block;font-size:13px;color:var(--dim)}
+.rd strong{font:800 28px/1.1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}
+.meter{height:8px;background:#0b0f16;border-radius:5px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6b2a,var(--lamp));border-radius:5px}
+#say{font-size:15px;color:var(--ink);background:#121722;border-left:3px solid var(--arc2);padding:10px 12px;border-radius:0 10px 10px 0;margin:0}
+.note{font-size:13.5px;color:var(--dim);margin:14px 0 0}
+</style>
+<section id="sim">
+ <div class="wrap">
+  <h1 class="hero-t">Nikola Tesla and the Dream of Wireless Power</h1>
+  <p class="lede">Turn the dials on a simulated Tesla coil and watch what happens: more winding turns and more input voltage make bigger arcs, and a lamp nearby glows brighter the closer it sits — without a single wire connecting it.</p>
+  <div class="stage">
+   <div class="screen"><canvas id="cv" aria-label="Animated Tesla coil with electric arcs and a nearby lamp" role="img"></canvas><span class="tag">Conceptual simulation · not a real circuit</span></div>
+   <div class="ctrl">
+    <div class="row"><label for="turns">Secondary coil turns <output id="o-turns">800</output></label>
+     <input id="turns" type="range" min="200" max="1500" step="10" value="800"><small>More turns step the voltage up further.</small></div>
+    <div class="row"><label for="volts">Input voltage <output id="o-volts">12 V</output></label>
+     <input id="volts" type="range" min="3" max="24" step="1" value="12"><small>Toy-scale supply feeding the primary circuit.</small></div>
+    <div class="row"><label for="dist">Distance to lamp <output id="o-dist">40 cm</output></label>
+     <input id="dist" type="range" min="5" max="150" step="1" value="40"><small>The field fades very quickly with distance.</small></div>
+    <div class="presets" aria-label="Presets">
+     <button data-p="300,6,90">Gentle hum</button><button data-p="900,14,35">Classroom demo</button><button data-p="1500,24,12">Full power</button>
+    </div>
+    <div class="reads">
+     <div class="rd"><span>Lamp brightness</span><strong id="r-lamp">0%</strong><div class="meter"><i id="m-lamp"></i></div></div>
+     <div class="rd"><span>Arc length</span><strong id="r-arc">0 cm</strong></div>
+     <div class="rd"><span>Step-up (ideal)</span><strong id="r-kv">0 kV</strong></div>
+     <div class="rd"><span>Resonant frequency</span><strong id="r-f">0 kHz</strong></div>
+    </div>
+    <p id="say" aria-live="polite"></p>
+   </div>
+  </div>
+  <p class="note">All numbers are fictional and chosen so the display behaves in a believable way. They are for explaining an idea, not for designing or building a coil.</p>
+ </div>
+</section>
+
+<style>
+#how{background:var(--band);padding:56px 0;border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--arc2);color:#0b0f1c;font:800 18px "Big Shoulders Display",sans-serif;margin-bottom:10px}
+.steps h3{font-size:21px}.steps p{font-size:15px;color:var(--dim);margin:0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;font-size:14px}
+.flow span{background:#121722;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.flow em{color:var(--cu);font-style:normal}
+</style>
+<section id="how">
+ <div class="wrap">
+  <h2>A coil that swings energy back and forth, very fast</h2>
+  <p>A Tesla coil is a <strong>resonant transformer</strong>: two coils that trade energy, tuned so they "ring" together like two matched tuning forks. Each burst of energy gets passed from a short, thick coil to a tall, thin one, and the voltage climbs to a level where it can tear through the air as a spark.</p>
+  <ol class="steps">
+   <li><h3>Charge up</h3><p>The power source, through a transformer, charges a capacitor — a component that stores electric charge, like a small, fast reservoir.</p></li>
+   <li><h3>Spark gap fires</h3><p>When the capacitor's voltage gets high enough, it jumps the spark gap. That sudden spark acts as a switch, dumping the stored energy into the primary coil.</p></li>
+   <li><h3>Primary rings</h3><p>The capacitor and the few thick turns of the primary coil swap energy back and forth hundreds of thousands of times a second — an oscillation.</p></li>
+   <li><h3>Secondary resonates</h3><p>The tall secondary coil, with hundreds of thin turns, is tuned to the same frequency. It soaks up energy over many cycles and its voltage builds very high.</p></li>
+   <li><h3>Top-load discharges</h3><p>The smooth metal top-load stores charge at the top. When the field is strong enough, the air breaks down into glowing streamers.</p></li>
+   <li><h3>Lamp lights wirelessly</h3><p>The intense, rapidly changing electric field around the coil can excite the gas inside a nearby lamp, making it glow with no wire attached.</p></li>
+  </ol>
+  <div class="flow" aria-label="Energy path"><span>Power source</span><em>→</em><span>Capacitor</span><em>→</em><span>Spark gap</span><em>→</em><span>Primary coil</span><em>→</em><span>Secondary coil</span><em>→</em><span>Top-load</span><em>→</em><span>Arcs + glowing lamp</span></div>
+ </div>
+</section>
+
+<style>
+#model{padding:56px 0}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:20px}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.dg{background:#07090d;border:1px solid var(--line);border-radius:16px;padding:8px}
+.dg svg{display:block;width:100%;height:auto}
+.dg .pt{cursor:pointer;transition:opacity .2s}
+.dg.focus .pt{opacity:.28}.dg.focus .pt.on{opacity:1}
+.dg text{font:600 15px "Instrument Sans",sans-serif;fill:var(--ink)}
+.dg .lbl{fill:var(--arc)}
+.parts{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.parts button{width:100%;text-align:left;display:block;padding:12px 14px;height:auto;background:var(--panel)}
+.parts button[aria-pressed=true]{border-color:var(--arc);background:#232d48}
+.parts b{display:block;font-size:16px}
+.parts span{display:block;font-weight:400;color:var(--dim);font-size:14.5px;margin-top:2px}
+</style>
+<section id="model">
+ <div class="wrap">
+  <h2>Exploded view of the coil</h2>
+  <p>The parts are pulled apart vertically so you can see each one. Tap a part on the drawing or in the list to highlight it.</p>
+  <div class="mgrid">
+   <div class="dg" id="dg">
+    <svg viewBox="0 0 720 640" role="img" aria-label="Exploded diagram of a Tesla coil with labeled parts">
+     <defs>
+      <linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#7a4422"/><stop offset=".45" stop-color="#f0a06a"/><stop offset="1" stop-color="#6b3a1d"/></linearGradient>
+      <linearGradient id="tube" x1="0" x2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset=".5" stop-color="#d8dbe2"/><stop offset="1" stop-color="#3a3f4a"/></linearGradient>
+      <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3f5fa"/><stop offset=".55" stop-color="#8d95a6"/><stop offset="1" stop-color="#40465a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+      <pattern id="wind" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#b9673a"/><rect y="3.6" width="6" height="1.4" fill="#5c2f15"/></pattern>
+     </defs>
+     <!-- guide axis -->
+     <line x1="250" y1="70" x2="250" y2="590" stroke="#2c3546" stroke-dasharray="4 6"/>
+
+     <g class="pt" data-k="top">
+      <ellipse cx="250" cy="92" rx="118" ry="34" fill="url(#metal)"/>
+      <ellipse cx="250" cy="86" rx="54" ry="14" fill="#07090d" opacity=".85"/>
+      <ellipse cx="250" cy="92" rx="118" ry="34" fill="none" stroke="#e8ecf6" stroke-opacity=".5"/>
+      <path d="M370 88 l22 -10 l-8 12 l26 -6" stroke="#b8c6ff" stroke-width="2" fill="none"/>
+      <line x1="372" y1="92" x2="460" y2="92" stroke="#6f86ff"/><text x="466" y="97" class="lbl">Top-load (toroid)</text>
+     </g>
+
+     <g class="pt" data-k="sec">
+      <rect x="215" y="150" width="70" height="230" fill="url(#wind)"/>
+      <rect x="215" y="150" width="70" height="230" fill="url(#tube)" opacity=".35"/>
+      <ellipse cx="250" cy="150" rx="35" ry="10" fill="#c97a47" stroke="#f0a06a"/>
+      <ellipse cx="250" cy="150" rx="27" ry="7" fill="#07090d"/>
+      <path d="M215 380 a35 10 0 0 0 70 0" fill="#8d4f2a"/>
+      <!-- cutaway window -->
+      <path d="M250 190 h35 v120 h-35 z" fill="#0b0e14"/>
+      <path d="M250 190 v120" stroke="#5a6070" stroke-width="2"/>
+      <text x="258" y="252" style="font-size:12px;fill:#a9b3c6">hollow</text><text x="258" y="267" style="font-size:12px;fill:#a9b3c6">form</text>
+      <line x1="290" y1="235" x2="460" y2="235" stroke="#6f86ff"/><text x="466" y="230" class="lbl">Secondary coil</text>
+      <text x="466" y="250" style="font-size:13px;fill:#a9b3c6">hundreds of thin turns</text>
+     </g>
+
+     <g class="pt" data-k="pri">
+      <ellipse cx="250" cy="438" rx="150" ry="40" fill="none" stroke="url(#cu)" stroke-width="7"/>
+      <ellipse cx="250" cy="438" rx="122" ry="32" fill="none" stroke="url(#cu)" stroke-width="7"/>
+      <ellipse cx="250" cy="438" rx="94" ry="25" fill="none" stroke="url(#cu)" stroke-width="7"/>
+      <ellipse cx="250" cy="438" rx="66" ry="18" fill="none" stroke="url(#cu)" stroke-width="7"/>
+      <line x1="402" y1="438" x2="460" y2="438" stroke="#6f86ff"/><text x="466" y="434" class="lbl">Primary coil</text>
+      <text x="466" y="454" style="font-size:13px;fill:#a9b3c6">a few thick turns</text>
+     </g>
+
+     <g class="pt" data-k="base">
+      <path d="M90 530 L410 530 L410 580 L90 580 Z" fill="#1f2635" stroke="#3a4560"/>
+      <path d="M90 530 L130 505 L450 505 L410 530 Z" fill="#2a3346" stroke="#3a4560"/>
+      <path d="M410 530 L450 505 L450 555 L410 580 Z" fill="#171c27" stroke="#3a4560"/>
+      <rect x="110" y="542" width="46" height="28" rx="3" fill="#3d4760"/><text x="117" y="561" style="font-size:12px">AC</text>
+      <path d="M40 556 H110" stroke="#a9b3c6" stroke-width="3"/><circle cx="36" cy="556" r="6" fill="#a9b3c6"/>
+      <text x="18" y="612" class="lbl">Power source + transformer</text>
+     </g>
+
+     <g class="pt" data-k="cap">
+      <rect x="180" y="540" width="16" height="32" fill="#8fa2d8"/><rect x="200" y="540" width="16" height="32" fill="#8fa2d8"/><rect x="220" y="540" width="16" height="32" fill="#8fa2d8"/>
+      <line x1="208" y1="540" x2="208" y2="490" stroke="#6f86ff"/><text x="150" y="486" class="lbl" style="font-size:14px">Capacitor</text>
+     </g>
+
+     <g class="pt" data-k="gap">
+      <rect x="300" y="548" width="6" height="22" fill="#8d95a6"/><rect x="346" y="548" width="6" height="22" fill="#8d95a6"/>
+      <circle cx="315" cy="548" r="10" fill="url(#metal)"/><circle cx="337" cy="548" r="10" fill="url(#metal)"/>
+      <path d="M324 544 l3 4 l-3 2 l4 3" stroke="#e8f0ff" stroke-width="2" fill="none"/>
+      <line x1="326" y1="536" x2="476" y2="500" stroke="#6f86ff"/><text x="482" y="504" class="lbl">Spark gap</text>
+     </g>
+
+     <g class="pt" data-k="lamp">
+      <circle cx="640" cy="300" r="70" fill="url(#glow)"/>
+      <path d="M622 330 C600 300 605 258 640 258 C675 258 680 300 658 330 Z" fill="#fff1bd" fill-opacity=".55" stroke="#fff1bd"/>
+      <path d="M632 318 l4 -26 l4 14 l4 -14 l4 26" stroke="#fff" fill="none"/>
+      <rect x="626" y="330" width="28" height="22" rx="3" fill="#8d95a6"/>
+      <path d="M380 112 Q520 170 600 280" stroke="#b8c6ff" stroke-dasharray="3 7" fill="none"/>
+      <text x="586" y="380" class="lbl">Nearby lamp</text>
+      <text x="566" y="398" style="font-size:13px;fill:#a9b3c6">no wires attached</text>
+     </g>
+    </svg>
+   </div>
+   <ul class="parts" id="parts"></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+#tesla{background:var(--band);padding:56px 0;border-block:1px solid var(--line)}
+.bio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+@media(max-width:900px){.bio{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--cu)}
+.tl li{position:relative;padding:0 0 16px 12px}
+.tl li::before{content:"";position:absolute;left:-26px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cu)}
+.tl b{font:800 22px/1 "Big Shoulders Display",sans-serif;color:var(--cu);display:block}
+.tl span{font-size:15px;color:var(--dim)}
+</style>
+<section id="tesla">
+ <div class="wrap bio">
+  <div>
+   <h2>Who was Nikola Tesla?</h2>
+   <p>Nikola Tesla (1856–1943) was a Serbian-American inventor and electrical engineer, born in Smiljan, in what is now Croatia. He moved to the United States in 1884 and became one of the people most responsible for the <strong>alternating current (AC)</strong> power system that still runs homes and cities today.</p>
+   <p>Tesla was fascinated by electricity at very high frequencies. Around 1891 he built the resonant transformer that now carries his name, and used it to make dramatic sparks and to light lamps that had no wires connected to them.</p>
+   <p>His biggest dream was to send power — not just messages — through the air and the Earth to anyone, anywhere. He tested huge coils at his Colorado Springs lab in 1899 and began building Wardenclyffe Tower on Long Island in 1901. Funding ran out, the tower was never finished, and it was torn down in 1917. The dream of global wireless power stayed a dream, but his ideas fed into radio, AC motors and the wireless chargers we use now. The SI unit of magnetic field strength, the <em>tesla</em>, is named after him.</p>
+  </div>
+  <ol class="tl" aria-label="Timeline">
+   <li><b>1856</b><span>Born in Smiljan, Austrian Empire (now Croatia)</span></li>
+   <li><b>1884</b><span>Arrives in New York; briefly works for Thomas Edison</span></li>
+   <li><b>1888</b><span>AC induction motor patents; partnership with George Westinghouse</span></li>
+   <li><b>1891</b><span>Develops the Tesla coil for high-frequency experiments</span></li>
+   <li><b>1893</b><span>AC system lights the Chicago World's Fair</span></li>
+   <li><b>1899</b><span>Giant coil experiments in Colorado Springs</span></li>
+   <li><b>1901–1917</b><span>Wardenclyffe Tower: started, abandoned, demolished</span></li>
+   <li><b>1943</b><span>Dies in New York City</span></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+#simplifies{padding:56px 0 40px}
+.cmp{display:grid;gap:10px;margin-top:20px}
+.cr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cr>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.cr>div:first-child{background:transparent;border:0;font-weight:600;padding-left:0}
+.hd>div{background:transparent!important;border:0!important;font:700 15px "Instrument Sans",sans-serif;color:var(--dim);padding-block:0}
+.cr .real{border-color:#4a3a2c}
+@media(max-width:700px){.cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr>div:first-child{grid-column:1/-1;padding-bottom:0}.hd>div:first-child{display:none}}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.today div{border-top:3px solid var(--arc2);background:var(--panel);border-radius:0 0 12px 12px;padding:14px 16px;font-size:15px}
+.today b{display:block;font-size:16px;margin-bottom:4px}
+.safety{margin-top:28px;background:#2a1712;border:1px solid #6b3420;border-radius:14px;padding:16px 18px}
+.safety h3{color:#ffb08a}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font-size:13.5px}
+</style>
+<section id="simplifies">
+ <div class="wrap">
+  <h2>What this model simplifies</h2>
+  <p>The simulation keeps the big idea — more step-up gives bigger sparks, and the field fades fast with distance — but leaves out a lot of real physics.</p>
+  <div class="cmp" id="cmp">
+   <div class="cr hd"><div></div><div>In the simulation</div><div>In a real Tesla coil</div></div>
+  </div>
+  <h3 style="margin-top:34px">Real wireless power today</h3>
+  <p>Tesla wanted to beam power across long distances. Modern wireless power works, but almost always over short distances, using magnetic fields rather than sparks.</p>
+  <div class="today" id="today"></div>
+  <div class="safety">
+   <h3>Safety note</h3>
+   <p style="margin:0">Real Tesla coils produce voltages and high-frequency currents that can cause serious burns, fires and fatal shocks, and the supply circuits that drive them are just as dangerous. This page is a conceptual display only. Watch real coils at a science museum or in a supervised demonstration — never try to build or touch one without expert supervision.</p>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">A student project on Nikola Tesla's high-frequency experiments. Simulation values are fictional and illustrative.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PARTS=[
+ ["top","Top-load (toroid)","A smooth, doughnut-shaped metal cap. It stores charge at the top of the secondary and lets the voltage build before sparks break out, which makes longer, cleaner arcs."],
+ ["sec","Secondary coil","A tall tube wound with hundreds or thousands of turns of thin wire. It is tuned to resonate with the primary, so its voltage rises very high."],
+ ["pri","Primary coil","A few turns of thick copper around the base. Together with the capacitor it forms an oscillating circuit that drives the secondary."],
+ ["gap","Spark gap","Two metal electrodes with a small air gap. When the capacitor is charged, a spark jumps the gap and acts as a fast switch that sets off each burst of oscillation."],
+ ["cap","Capacitor","Stores electric charge from the supply, then releases it all at once through the spark gap into the primary coil."],
+ ["base","Power source + transformer","Supplies energy. In real coils a transformer first raises ordinary mains voltage to thousands of volts to charge the capacitor."],
+ ["lamp","Nearby lamp","A gas-filled or fluorescent lamp. The strong, fast-changing field near the coil excites the gas so it glows — no wires needed."]
+];
+const dg=$("dg"),pl=$("parts");
+pl.innerHTML=PARTS.map(p=>`<li><button aria-pressed="false" data-k="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span></button></li>`).join('');
+let cur=null;
+function pick(k){cur=cur===k?null:k;dg.classList.toggle("focus",!!cur);
+ dg.querySelectorAll(".pt").forEach(g=>g.classList.toggle("on",g.dataset.k===cur));
+ pl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===cur))}
+pl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.k)});
+dg.addEventListener("click",e=>{const g=e.target.closest(".pt");if(g)pick(g.dataset.k)});
+
+const CMP=[
+ ["Input voltage","A toy 3–24 V dial feeds the coil directly.","Mains power is stepped up to thousands of volts before the spark gap; the supply alone can be lethal."],
+ ["Turns and voltage","Output grows simply with the turns ratio.","Gain comes mainly from resonance and tuning; the turns ratio is only part of the story."],
+ ["Tuning","Always perfectly tuned.","Primary and secondary must be carefully matched to the same frequency, or little energy transfers."],
+ ["Arcs","Drawn as random lines sized to the power.","Streamers depend on air humidity, top-load shape, nearby grounded objects and the coil's timing."],
+ ["Lamp brightness","Falls with a simple distance curve.","Depends on the lamp type, its orientation in the field and its gas; the field changes shape around the coil."],
+ ["Losses","None: energy isn't wasted.","Much of the energy is lost as heat, light, sound and radio noise — a reason Tesla coils make poor power links."]
+];
+$("cmp").insertAdjacentHTML("beforeend",CMP.map(r=>`<div class="cr"><div>${r[0]}</div><div>${r[1]}</div><div class="real">${r[2]}</div></div>`).join(''));
+const TODAY=[
+ ["Phone charging pads","Two flat coils pass energy through a magnetic field over a few millimetres to a few centimetres."],
+ ["Electric toothbrushes","Inductive charging through a sealed plastic case, so no metal contacts get wet."],
+ ["Resonant charging","Tuned coils, like Tesla's idea, can stretch the range to tens of centimetres for things like some EVs and medical implants."],
+ ["Long-range beaming","Microwave and laser power beaming exist in research, but losses and safety limits keep them niche."]
+];
+$("today").innerHTML=TODAY.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join('');
+
+/* ---- simulation ---- */
+const S={n:800,v:12,d:40};
+const cv=$("cv"),cx=cv.getContext("2d");
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,dpr=1;
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);if(rm)frame(0)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+
+function model(){
+ const E=(S.v/24)*Math.sqrt(S.n/1500);               // 0..1 "power"
+ const field=E/(1+Math.pow(S.d/28,3));               // near-field falloff
+ const lamp=field<.04?0:Math.min(1,(field-.04)/.55);  // gas needs a minimum field to strike
+ const arcCm=Math.round(6+E*44);
+ const kv=S.v*(S.n/8)/1000;
+ const f=Math.round(120000/S.n);
+ return{E,lamp,arcCm,kv,f};
+}
+function ui(){
+ $("o-turns").textContent=S.n;$("o-volts").textContent=S.v+" V";$("o-dist").textContent=S.d+" cm";
+ const m=model();
+ $("r-lamp").textContent=Math.round(m.lamp*100)+"%";$("m-lamp").style.width=(m.lamp*100)+"%";
+ $("r-arc").textContent=m.arcCm+" cm";$("r-kv").textContent=m.kv.toFixed(1)+" kV";$("r-f").textContent=m.f+" kHz";
+ let s;
+ if(m.lamp===0&&m.E<.25)s="Low power: faint sparks, and the field is too weak to light the lamp.";
+ else if(m.lamp===0)s="Strong arcs, but the lamp is too far away — the field fades very quickly with distance.";
+ else if(m.lamp<.4)s="The lamp is just catching: the field is barely strong enough to excite its gas.";
+ else if(m.lamp<.85)s="The lamp glows steadily. Move it closer or raise the power for more.";
+ else s="Full glow: the lamp sits deep in the coil's strong field.";
+ if(m.arcCm>=S.d)s+=" Arcs are reaching all the way to the lamp!";
+ $("say").textContent=s;
+ if(rm)frame(0);
+}
+["turns","volts","dist"].forEach((id,i)=>$(id).addEventListener("input",e=>{S[["n","v","d"][i]]=+e.target.value;ui()}));
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{
+ const [n,v,d]=b.dataset.p.split(",").map(Number);Object.assign(S,{n,v,d});
+ $("turns").value=n;$("volts").value=v;$("dist").value=d;ui()}));
+
+function bolt(x0,y0,x1,y1,rough,depth){
+ const pts=[[x0,y0]];const seg=12;
+ for(let i=1;i<seg;i++){const t=i/seg;const dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy);
+  const off=(Math.random()-.5)*rough*len*.25*Math.sin(t*Math.PI);
+  pts.push([x0+dx*t-dy/len*off,y0+dy*t+dx/len*off])}
+ pts.push([x1,y1]);
+ cx.beginPath();cx.moveTo(pts[0][0],pts[0][1]);for(const p of pts)cx.lineTo(p[0],p[1]);cx.stroke();
+ if(depth>0&&Math.random()<.7){const k=3+Math.floor(Math.random()*6);const p=pts[k];
+  const a=Math.atan2(y1-y0,x1-x0)+(Math.random()-.5)*1.6;const L=Math.hypot(x1-x0,y1-y0)*.35;
+  bolt(p[0],p[1],p[0]+Math.cos(a)*L,p[1]+Math.sin(a)*L,rough,depth-1)}
+}
+function frame(t){
+ if(!W)return;
+ const m=model();
+ const g=H-34, base=W*.26, pxcm=(W*.66)/150;
+ cx.clearRect(0,0,W,H);
+ // floor
+ const fl=cx.createLinearGradient(0,g,0,H);fl.addColorStop(0,"#161b25");fl.addColorStop(1,"#07090d");
+ cx.fillStyle=fl;cx.fillRect(0,g,W,H-g);
+ cx.strokeStyle="#2c3546";cx.beginPath();cx.moveTo(0,g);cx.lineTo(W,g);cx.stroke();
+ // distance ruler
+ const lx=base+S.d*pxcm+W*.03;
+ cx.fillStyle="#a9b3c6";cx.font="12px Instrument Sans, sans-serif";cx.textAlign="center";
+ cx.strokeStyle="#3a4560";cx.beginPath();cx.moveTo(base,g+16);cx.lineTo(lx,g+16);cx.stroke();
+ cx.fillText(S.d+" cm",(base+lx)/2,g+29);
+ // base box
+ const bw=Math.max(70,W*.14);
+ cx.fillStyle="#232c3d";cx.fillRect(base-bw/2,g-26,bw,26);
+ // primary spiral
+ const ty=g-34;
+ for(let i=0;i<4;i++){cx.strokeStyle=i%2?"#b9673a":"#e08a4f";cx.lineWidth=3;cx.beginPath();
+  cx.ellipse(base,ty,bw*.42-i*bw*.07,7-i,0,0,Math.PI*2);cx.stroke()}
+ // secondary (height grows with turns)
+ const sh=(H*.32)+(S.n/1500)*(H*.2), sw=Math.max(18,W*.035), top=ty-sh;
+ const sg=cx.createLinearGradient(base-sw/2,0,base+sw/2,0);
+ sg.addColorStop(0,"#5c2f15");sg.addColorStop(.45,"#e0965f");sg.addColorStop(1,"#5c2f15");
+ cx.fillStyle=sg;cx.fillRect(base-sw/2,top,sw,sh);
+ cx.strokeStyle="rgba(40,18,6,.55)";cx.lineWidth=1;
+ const step=Math.max(2,sh/(S.n/12));
+ for(let y=top;y<ty;y+=step){cx.beginPath();cx.moveTo(base-sw/2,y);cx.lineTo(base+sw/2,y);cx.stroke()}
+ // top load
+ const rx=sw*2.1,ry=sw*.75,tyy=top-ry*.6;
+ const tg=cx.createLinearGradient(0,tyy-ry,0,tyy+ry);tg.addColorStop(0,"#f3f5fa");tg.addColorStop(.6,"#8d95a6");tg.addColorStop(1,"#3a4050");
+ cx.fillStyle=tg;cx.beginPath();cx.ellipse(base,tyy,rx,ry,0,0,Math.PI*2);cx.fill();
+ // corona glow
+ const cg=cx.createRadialGradient(base,tyy,rx*.4,base,tyy,rx*2.2+m.E*80);
+ cg.addColorStop(0,`rgba(140,160,255,${.12+m.E*.25})`);cg.addColorStop(1,"rgba(140,160,255,0)");
+ cx.fillStyle=cg;cx.fillRect(0,0,W,H);
+ // arcs
+ const arcPx=m.arcCm*pxcm*1.1, bulbY=g-60;
+ const count=1+Math.round(m.E*6);
+ cx.lineCap="round";
+ for(let i=0;i<count;i++){
+  const a=-Math.PI*.95+Math.random()*Math.PI*.9+(Math.random()<.5?0:0);
+  const sx=base+Math.cos(a)*rx*.95, sy=tyy+Math.sin(a)*ry*.95;
+  let ex=sx+Math.cos(a)*arcPx*(.55+Math.random()*.45), ey=sy+Math.sin(a)*arcPx*(.55+Math.random()*.45)-10;
+  cx.strokeStyle=`rgba(111,134,255,${.35+m.E*.3})`;cx.lineWidth=5;cx.shadowColor="#8fa6ff";cx.shadowBlur=14;
+  bolt(sx,sy,ex,ey,1,2);
+  cx.strokeStyle="#eef2ff";cx.lineWidth=1.4;cx.shadowBlur=6;bolt(sx,sy,ex,ey,.8,1);
+ }
+ if(m.arcCm>=S.d){ // strike to lamp
+  cx.strokeStyle="rgba(111,134,255,.6)";cx.lineWidth=5;cx.shadowBlur=18;bolt(base+rx*.9,tyy,lx,bulbY-24,1,1);
+  cx.strokeStyle="#fff";cx.lineWidth=1.6;bolt(base+rx*.9,tyy,lx,bulbY-24,.8,0);
+ }
+ cx.shadowBlur=0;
+ // lamp
+ const L=m.lamp*(rm?1:(.92+Math.random()*.08));
+ if(L>0){const lg=cx.createRadialGradient(lx,bulbY,4,lx,bulbY,40+L*120);
+  lg.addColorStop(0,`rgba(255,240,190,${.55*L+.1})`);lg.addColorStop(1,"rgba(255,215,110,0)");cx.fillStyle=lg;cx.fillRect(0,0,W,H)}
+ cx.fillStyle=L>0?`rgba(255,${226+L*20},${150+L*70},${.35+L*.6})`:"rgba(190,200,220,.18)";
+ cx.strokeStyle="rgba(220,228,245,.7)";cx.lineWidth=1.5;
+ cx.beginPath();cx.moveTo(lx-10,bulbY+16);cx.bezierCurveTo(lx-30,bulbY-6,lx-24,bulbY-40,lx,bulbY-40);
+ cx.bezierCurveTo(lx+24,bulbY-40,lx+30,bulbY-6,lx+10,bulbY+16);cx.closePath();cx.fill();cx.stroke();
+ cx.strokeStyle=L>0?"#fff":"#6b7385";cx.beginPath();cx.moveTo(lx-6,bulbY+10);cx.lineTo(lx-4,bulbY-14);cx.lineTo(lx,bulbY-4);cx.lineTo(lx+4,bulbY-14);cx.lineTo(lx+6,bulbY+10);cx.stroke();
+ cx.fillStyle="#8d95a6";cx.fillRect(lx-11,bulbY+16,22,14);
+ cx.fillStyle="#3a4050";cx.fillRect(lx-16,bulbY+30,32,g-bulbY-30);
+ // labels
+ cx.fillStyle="#a9b3c6";cx.textAlign="center";cx.font="12px Instrument Sans, sans-serif";
+ cx.fillText("Tesla coil",base,H-6);cx.fillText("Lamp",lx,H-6);
+}
+let last=0;
+function loop(t){if(t-last>70){frame(t);last=t}requestAnimationFrame(loop)}
+ui();size();
+if(!rm)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
